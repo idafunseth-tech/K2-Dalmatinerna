@@ -117,7 +117,8 @@ ul {
 
 .category-tag {
     margin-top: 0;
-    padding: 6px 14px;
+    padding: 10px 16px;
+    min-height: 40px;
     background-color: #2c2c2c;
     color: #e0e0e0;
     border: 1px solid #444;
@@ -342,7 +343,8 @@ input:focus-visible {
 
 .activity-card button,
 .activity-card a {
-    margin-top: 12px;
+    margin-top: 12px 16px;
+    min-height: 44px;
     padding-top: 3px;
 }
 
@@ -715,8 +717,10 @@ body.modal-open {
     float: right;
     color: #aaa;
     float: right;
-    font-size: 28px;
+    font-size: 32px;
     font-weight: bold;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 /* Close button hover state */
