@@ -650,6 +650,69 @@ footer {
     }
 }
 
+/* Hamburger button: hidden on desktop */
+.nav-toggle { display: none; }
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        padding-block: 0.5rem;
+    }
+
+    .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        margin: 0 0 0 auto;
+        padding: 0 10px;
+    }
+    .nav-toggle-bar {
+        display: block;
+        height: 2px;
+        background: #ececec;
+        border-radius: 1px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+        opacity: 0;
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+    .reduced-motion .nav-toggle-bar {
+        transition: none;
+    }
+
+    /* The nav is hidden until the header gets .nav-open */
+    .site-header nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-bottom: 0.75rem;
+    }
+    .site-header.nav-open nav { display: flex; }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+    .nav-list a { display: block; padding: 6px 4px; }   /* about 44px tall */
+    .motion-toggle-btn { margin: 8px 0 0; align-self: flex-start; }
+}
+
 @media (max-width: 699px) {
     main {
         width: min(100% - 1.5rem, 1600px);

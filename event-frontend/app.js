@@ -747,3 +747,31 @@ if (toggleMotionBtn) {
 }
 
 applySavedMotionPreference();
+
+// -------- HAMBURGER MENU (small screens) --------
+const navToggle = document.getElementById("nav-toggle");
+const siteHeader = document.querySelector(".site-header");
+
+function setNavOpen(open) {
+  siteHeader.classList.toggle("nav-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+
+if (navToggle && siteHeader) {
+  navToggle.addEventListener("click", () => {
+    setNavOpen(!siteHeader.classList.contains("nav-open"));
+  });
+
+  // Close after choosing a link, or on Escape
+  siteHeader.addEventListener("click", (event) => {
+    if (event.target.closest(".nav-list a")) setNavOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setNavOpen(false);
+  });
+
+  // Reset if the window grows back to desktop width
+  window.matchMedia("(min-width: 700px)").addEventListener("change", (e) => {
+    if (e.matches) setNavOpen(false);
+  });
+}
