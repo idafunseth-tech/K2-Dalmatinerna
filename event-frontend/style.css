@@ -1005,6 +1005,7 @@ body.reduce-motion .clear-filters-btn {
     justify-content: center;
     gap: 5px;
     padding: 0.6rem 1rem;
+    min-height: 44px;
     background-color: #333333;
     color: #ffffff;
     border: 1px solid #444;
