@@ -26,10 +26,17 @@ detailViewButton.forEach(button => {
   });
 });
 
-// When any modal closes, allow the page to scroll again.
+// When any modal closes, allow the page to scroll again and clear the booking feedback.
 document.addEventListener("close", (event) =>{
   if (event.target.matches(".modal-window")) {
-    document.body.classList.remove('modal-open')
+    document.body.classList.remove('modal-open');
+
+    // Clear any error/confirmation message so it doesn't show next time the modal opens
+    const feedback = event.target.querySelector(".booking-feedback");
+    if (feedback) {
+      feedback.innerHTML = "";
+      feedback.classList.remove("error", "success");
+    }
   }
 }, true);
 
