@@ -678,7 +678,8 @@ footer {
         transition: transform 0.2s ease, opacity 0.2s ease;
     }
     .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
-        transform: translateY(7px) rotate(45deg);
+        transform:
+            translateY(7px) rotate(45deg);
     }
     .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
         opacity: 0;
@@ -709,8 +710,15 @@ footer {
         margin: 0;
         padding: 0;
     }
-    .nav-list a { display: block; padding: 6px 4px; }   /* about 44px tall */
-    .motion-toggle-btn { margin: 8px 0 0; align-self: flex-start; }
+    .nav-list a {
+        display: block;
+        padding: 6px 4px;   /* about 44px tall */
+    }
+    .motion-toggle-btn {
+        margin: 8px 0 0;
+        align-self: flex-start;
+        min-height: 44px;
+    }
 }
 
 @media (max-width: 699px) {
