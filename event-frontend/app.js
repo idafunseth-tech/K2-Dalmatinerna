@@ -565,15 +565,17 @@ function updateSuggestions() {
   });
 
   const cards = document.querySelectorAll(".activity-card");
-  cards.forEach((card) => {
-    const fields = getCardSearchFields(card);
-    const cardFullText = card.textContent.toLowerCase();
+    cards.forEach((card) => {
+  const fields = getCardSearchFields(card);
+  const cardCategory = (card.querySelector("h3 + p")?.textContent || "")
+    .trim()
+   .toLowerCase();
+
+const matchesCategory =
+  normalizedCategory.length === 0 || cardCategory === normalizedCategory;
 
     const matchesQuery = 
       query.length === 0 || fields.some((field) => matchesField(field, query));
-    const matchesCategory =
-      normalizedCategory.length === 0 || cardFullText.includes(normalizedCategory);
-
     card.style.display = matchesQuery && matchesCategory ? "" : "none";
   });
 
