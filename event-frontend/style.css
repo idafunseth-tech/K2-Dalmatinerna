@@ -700,10 +700,19 @@ body.modal-open {
     border-radius: 0.5rem;
     box-shadow: 0 10px 10px rgba(0,0,0,0.4);
     width: 80%; /* Could be more or less, depending on screen size */
-    max-height: 90vh;
+    max-height: 90vh;       /* Fallback */
+    max-height: 90dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-gutter: stable;
     max-width: 900px;
+}
+
+@media (max-width: 699px) {
+    .modal-content {
+        width: calc(100% - 3rem);
+        padding: 16px;
+    }
 }
 
 .modal-content h2,
