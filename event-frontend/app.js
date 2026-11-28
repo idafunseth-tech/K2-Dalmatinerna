@@ -564,6 +564,7 @@ function updateSuggestions() {
     section.style.display = isFiltering ? "none" : "";
   });
 
+  //Filters category only with category
   const cards = document.querySelectorAll(".activity-card");
     cards.forEach((card) => {
   const fields = getCardSearchFields(card);
