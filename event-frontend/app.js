@@ -389,16 +389,43 @@ const searchForm = document.getElementById("search-form");
 const searchInput = searchForm ? searchForm.querySelector(".search-input") : null;
 const inputWrapper = searchForm ? searchForm.querySelector(".input-wrapper") : null;
 const categoryTagsContainer = document.querySelector(".category-tags");
-const noResults = document.createElement("div");
-noResults.className = "empty-state no-results";
-noResults.setAttribute("role", "status");
-noResults.hidden = true;
-noResults.innerHTML = `<p>Inga event matchade din sökning. Prova ett annat sökord eller en annan kategori.</p>`;
-
-searchForm?.closest(".outer-card")?.after(noResults);
+const clearFiltersBtn = document.getElementById("clear-filters-btn");
 
 // Tracks the selected category filter (empty string means all categories)
 let activeCategory = "";
+
+
+
+function hasActiveFilters() {
+  const hasSearchText = searchInput ? searchInput.value.trim().length > 0 : false;
+  const hasCategory = activeCategory.trim().length > 0;
+  return hasSearchText || hasCategory;
+}
+
+function updateClearFiltersButton() {
+  if (!clearFiltersBtn) return;
+  clearFiltersBtn.hidden = !hasActiveFilters();
+}
+
+function clearAllFilters() {
+  activeCategory = "";
+
+  if (searchInput) {
+    searchInput.value = "";
+    searchInput.required = false;
+  }
+
+  if (categoryTagsContainer) {
+    categoryTagsContainer.querySelectorAll(".category-tag").forEach((btn) => {
+      btn.classList.remove("active");
+    });
+  }
+
+  suggestionsBox.innerHTML = "";
+  suggestionsBox.classList.remove("open");
+  updateClearFiltersButton();
+  filterActivityCards();
+}
 
 // Create suggestion dropdown element inside .input-wrapper
 const suggestionsBox = document.createElement("div");
@@ -414,34 +441,91 @@ if (inputWrapper) {
   searchInput.setAttribute("aria-expanded", "false"); 
 }
 
-// Extract searchable fields (title, venue, date, organizer) from a card element
+// Extract searchable fields (title, venue, date, organizer, category) from a card element
 function getCardSearchFields(card) {
   const title = (card.querySelector("h3")?.textContent || "").trim();
+  const category = (card.querySelector("h4")?.textContent || "").trim();
   const paragraphs = Array.from(card.querySelectorAll("p"));
 
   const venueLine = paragraphs.find((p) => p.textContent.includes("Plats:"))?.textContent || "";
   const dateLine = paragraphs.find((p) => p.textContent.includes("Tid:"))?.textContent || "";
   const organizerLine = paragraphs.find((p) => p.textContent.includes("Arrangör:"))?.textContent || "";
-
+  
+  
   const venue = venueLine.replace(/Plats:\s*/i, "").trim();
   const date = dateLine.replace(/Tid:\s*/i, "").trim();
   const organizer = organizerLine.replace(/Arrangör:\s*/i, "").trim();
+ 
 
   return [
     { label: "Titel", value: title },
     { label: "Plats", value: venue },
     { label: "Datum", value: date },
-    { label: "Arrangör", value: organizer },
+    { label: "Kategori", value: category },
+    { label: "Arrangör", value: organizer }
   ].filter((field) => field.value.length > 0);
 }
 
 // Check if any word in a text value starts with the query prefix
 function startsWithWord(text, prefix) {
-  const words = text.toLowerCase().split(/[\s,–-]+/);
-  return words.some((word) => word.startsWith(prefix));
+  if (!text || !prefix) return false;
+
+  const normalizedText = text.toLowerCase().trim();
+  const normalizedPrefix = prefix.toLowerCase().trim();
+
+  return normalizedText.startsWith(normalizedPrefix);
 }
 
-// Build and display suggestions where title, venue, date, or organizer starts with query
+function matchesDigits(text, query) {
+  if (!text || !query) return false;
+
+  const digitsQuery = query.replace(/\D/g, "");
+  const letterQuery = query.toLocaleLowerCase("sv-SE").trim();
+
+  // Extract the date
+  const datePart = text.split("- Kl")[0].trim();
+  const day = datePart.match(/^(\d{1,2})/);
+
+  // Extract the month name
+  const month = datePart.match(/^\d{1,2}\s+([a-zåäö]+)/i);
+
+  // Extract only the hour, not the minutes
+  const time = text.match(/Kl\s*(\d{1,2}):\d{2}/i);
+
+  // Match the beginning of the day or hour
+  if (digitsQuery) {
+    return (
+      (day && day[1].startsWith(digitsQuery)) ||
+      (time && time[1].startsWith(digitsQuery))
+    );
+  }
+
+  // Match the beginning of the month name
+  return !!month &&
+    month[1].toLocaleLowerCase("sv-SE").startsWith(letterQuery);
+}
+
+function matchesField(field, query) {
+  const normalizedQuery = query.toLocaleLowerCase("sv-SE").trim();
+  const normalizedValue = (field.value || "").toLocaleLowerCase("sv-SE").trim();
+
+  if (!normalizedQuery || !normalizedValue) return false;
+
+  if (field.label === "Datum" || field.label === "Tid") {
+
+    // Allow exact suggestions and full date matches
+    if (normalizedValue.startsWith(normalizedQuery)) {
+      return true;
+    }
+
+    // Match dates, hours and month initials
+    return matchesDigits(field.value, normalizedQuery);
+  }
+
+  return normalizedValue.startsWith(normalizedQuery);
+}
+
+// Build and display suggestions where title, venue, date, category or organizer starts with query
 function updateSuggestions() {
   if (!searchInput) return;
 
@@ -460,8 +544,8 @@ function updateSuggestions() {
 
   cards.forEach((card) => {
     const fields = getCardSearchFields(card);
-    fields.forEach((field) => {
-      if (startsWithWord(field.value, query)) {
+      fields.forEach((field) => {
+      if (matchesField(field, query)) {
         const key = `${field.label.toLowerCase()}::${field.value.toLowerCase()}`;
         if (!seen.has(key)) {
           seen.add(key);
@@ -497,35 +581,36 @@ function updateSuggestions() {
 }
 
 // Filters activity cards by both search query (matching title, venue, date, organizer) and category
-function filterActivityCards() {
+ function filterActivityCards() {
   const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
   const normalizedCategory = activeCategory.trim().toLowerCase();
   const isFiltering = query.length > 0 || normalizedCategory.length > 0;
+  updateClearFiltersButton();
 
   // Hide informational sections while searching or filtering by category
   document.querySelectorAll(".hide-on-search").forEach((section) => {
     section.style.display = isFiltering ? "none" : "";
   });
 
+  //Filters category only with category
   const cards = document.querySelectorAll(".activity-card");
-  cards.forEach((card) => {
-    const fields = getCardSearchFields(card);
-    const searchableText = fields.map((f) => f.value.toLowerCase()).join(" ");
-    const cardFullText = card.textContent.toLowerCase();
+    cards.forEach((card) => {
+  const fields = getCardSearchFields(card);
+  const cardCategory = (card.querySelector("h3 + p")?.textContent || "")
+    .trim()
+   .toLowerCase();
 
-    const matchesQuery = query.length === 0 || searchableText.includes(query);
-    const matchesCategory =
-      normalizedCategory.length === 0 || cardFullText.includes(normalizedCategory);
+const matchesCategory =
+  normalizedCategory.length === 0 || cardCategory === normalizedCategory;
 
+    const matchesQuery = 
+      query.length === 0 || fields.some((field) => matchesField(field, query));
     card.style.display = matchesQuery && matchesCategory ? "" : "none";
   });
 
   // Hide outer cards that have zero visible activity cards
   document.querySelectorAll(".outer-card").forEach((box) => {
     if (box.contains(searchForm)) return;
-  
-     const visibleCards = Array.from(cards).filter((card) => card.style.display !== "none");
-  noResults.hidden = !(isFiltering && visibleCards.length === 0);
 
     const cardsInside = box.querySelectorAll(".activity-card");
     if (cardsInside.length > 0) {
@@ -535,20 +620,33 @@ function filterActivityCards() {
       box.style.display = visibleCount === 0 ? "none" : "";
     }
   });
+  const visibleCards = Array.from(cards).filter(
+    (card) => card.style.display !== "none"
+  );
+  noResults.hidden = !(isFiltering && visibleCards.length === 0);
+
 }
 
 // Select a suggestion when clicked
 suggestionsBox.addEventListener("click", (event) => {
-  const item = event.target.closest(".suggestion-item");
+ const item = event.target.closest(".suggestion-item");
   if (!item || !searchInput) return;
+
+  activeCategory = "";
+  if (categoryTagsContainer) {
+    categoryTagsContainer.querySelectorAll(".category-tag").forEach((btn) => {
+      const isAllCategory = (btn.dataset.category || "").trim() === "";
+      btn.classList.toggle("active", isAllCategory);
+      btn.setAttribute("aria-pressed", String(isAllCategory));
+    });
+  }
 
   searchInput.value = item.dataset.value || "";
   searchInput.required = searchInput.value.trim().length > 0;
   suggestionsBox.classList.remove("open");
-  // Inform screen readers that the suggestions list is now closed after selecting an option
   searchInput.setAttribute("aria-expanded", "false");
   filterActivityCards();
-  searchInput.focus(); // Return focus to the search input so keyboard users don't lose their place
+  searchInput.focus();
 });
 
 // Close suggestion dropdown when clicking outside the search input area
@@ -706,6 +804,31 @@ function clearFilterState() {
     `
   );
 }
+
+// Reset search query, suggestion dropdown, and active category tag back to default
+function clearAllFilters() {
+  activeCategory = "";
+
+  if (categoryTagsContainer) {
+    categoryTagsContainer.querySelectorAll(".category-tag").forEach((btn) => {
+      const isAllTag = (btn.dataset.category || "") === "";
+      btn.classList.toggle("active", isAllTag);
+    });
+  }
+
+  if (searchInput) {
+    searchInput.value = "";
+    searchInput.required = false;
+  }
+
+  suggestionsBox.innerHTML = "";
+  suggestionsBox.classList.remove("open");
+  filterActivityCards();
+}
+
+if (clearFiltersBtn) {
+  clearFiltersBtn.addEventListener("click", clearAllFilters);
+}
 addResetFiltersButton(noResults);
 
 noResults.addEventListener("click", (event) => {
@@ -775,3 +898,11 @@ if (navToggle && siteHeader) {
     if (e.matches) setNavOpen(false);
   });
 }
+if (clearFiltersBtn) {
+  clearFiltersBtn.addEventListener("click", clearAllFilters);
+}
+
+updateClearFiltersButton();
+
+applySavedMotionPreference();
+
