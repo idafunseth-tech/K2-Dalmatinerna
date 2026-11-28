@@ -578,6 +578,7 @@ footer {
     max-width: 1600px;
     padding: 1rem;
     margin-inline: auto;
+    box-sizing: border-box;
 }
 
 /* Styling for the reduced-motion toggle button in the footer */
