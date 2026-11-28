@@ -873,6 +873,34 @@ body.reduced-motion .loading-spinner {
     align-items: center;
     width: 100%;
     min-height: 131px;
+.error-state {
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 100%;
+min-height: 131px;
+grid-column: 1 / -1;      /* span all columns at every breakpoint */
+text-align: center;       /* centers wrapped text lines */
+}
+
+.empty-state {
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 100%;
+min-height: 131px;
+grid-column: 1 / -1;      /* span all columns at every breakpoint */
+text-align: center;       /* centers wrapped text lines */
+}
+
+.loading-state {
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 100%;
+min-height: 131px;
+grid-column: 1 / -1;      /* span all columns at every breakpoint */
+text-align: center;       /* centers wrapped text lines */
 }
 .no-results[hidden] {
     display: none;
