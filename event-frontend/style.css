@@ -330,7 +330,7 @@ input:focus-visible {
     background: #424242;
     display: flex;
     margin-bottom: 1rem;
-    min-width: 400px;
+    min-width: min(100%, 400px);
     padding: 1rem;
     border: 4px solid #404041;
     box-sizing: border-box;
