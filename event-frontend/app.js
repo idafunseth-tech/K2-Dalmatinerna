@@ -767,6 +767,17 @@ if (searchInput) {
   });
 }
 
+// "No results" message shown when search/category filters match no cards
+const noResults = document.createElement("div");
+noResults.id = "no-results";
+noResults.className = "no-results outer-card error-state";
+noResults.hidden = true;
+noResults.setAttribute("role", "status");
+noResults.innerHTML = `<p>Inga event matchade din sökning.</p>`;
+
+const searchCard = searchForm ? searchForm.closest(".outer-card") : null;
+if (searchCard) searchCard.insertAdjacentElement("afterend", noResults);
+
 function clearFilterState() {
   activeCategory = "";
 
