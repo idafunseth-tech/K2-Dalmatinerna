@@ -315,7 +315,6 @@ ul {
 
 /* Primary button to reset search text and category filter, hidden by default */
 .clear-filters-btn:not([hidden]) {
-    grid-column: 3;
     display: inline-flex;
     align-items: center;
     justify-content: center;
