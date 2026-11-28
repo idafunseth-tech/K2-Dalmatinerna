@@ -170,7 +170,7 @@ ul {
     border: 1px solid #3a3a3a;
     border-radius: 8px;
     color: #ffffff;
-    font-size: 15px;
+    font-size: 16px;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
@@ -517,7 +517,7 @@ input:focus-visible {
 .floating-group input {
     width: 100%;
     padding: 16px 14px 8px 14px; /* Add some extra top padding so the label fits inside the field */
-    font-size: 15px;
+    font-size: 16px;
     background-color: #1c1c1c;
     color: #ffffff;
     border: 1px solid #444;
