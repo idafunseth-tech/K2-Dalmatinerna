@@ -989,3 +989,12 @@ body.reduced-motion .loading-spinner {
 .clear-filters-btn:focus-visible .retry-icon {
     animation: retry-spin 0.7s ease-in-out;
 }
+
+@media (hover: none) {
+    .category-tag:hover,
+    #search-form .search-button:hover,
+    .motion-toggle-btn:hover,
+    .clear-filters-btn:hover {
+        transform: none;
+    }
+}
