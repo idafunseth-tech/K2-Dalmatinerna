@@ -873,6 +873,8 @@ body.reduced-motion .loading-spinner {
     align-items: center;
     width: 100%;
     min-height: 131px;
+}
+
 .error-state {
 display: flex;
 flex-direction: column;
