@@ -649,6 +649,17 @@ footer {
     }
 }
 
+@media (max-width: 699px) {
+    main {
+        width: min(100% - 1.5rem, 1600px);
+    }
+    .outer-card {
+        width: 100%;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+}
+
 /* The Modal (background) */
 .modal-window {
     width: 100%; /* Full width */
