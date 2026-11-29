@@ -878,9 +878,12 @@ footer {
         margin: 0;
         padding: 0;
     }
-    .nav-list a {
-        display: block;
-        padding: 6px 4px;   /* about 44px tall */
+    .site-header .nav-list li + li {
+        border-left: none;
+        border-top: 1px solid #4a4a4a;
+    }
+    .site-header .nav-list a {
+        padding: 10px 12px;   /* roughly 44px tall tap target */
     }
     .motion-toggle-btn {
         margin: 8px 0 0;
