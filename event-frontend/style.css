@@ -94,8 +94,9 @@ ul {
     box-sizing: border-box;
     display: flex;
     align-items: center;          
-    gap: 2rem;              
-}  
+    gap: 2rem;
+    box-shadow: #101010 0 5px 10px;
+}
 
 .motion-toggle-btn {
     margin-left: auto;
