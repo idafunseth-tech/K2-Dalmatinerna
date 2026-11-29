@@ -826,7 +826,6 @@ footer {
     .site-header {
         flex-wrap: wrap;
         gap: 0 1rem;
-        padding-block: 0.5rem;
     }
 
     .nav-toggle {
