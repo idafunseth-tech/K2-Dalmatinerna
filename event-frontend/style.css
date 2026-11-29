@@ -109,15 +109,84 @@ ul {
     flex: 1;
 }
 
-.nav-list 
-{
+.nav-list {
     display: flex;
-    gap: 1rem;
     margin: 0;
-    width: 90%;
-    max-width: 960px;
-    margin-inline: auto;
+    padding: 0;
     list-style: none;
+}
+
+.site-header
+.nav-list {
+    gap: 0;
+}
+
+.site-header
+.nav-list
+li + li {
+    border-left: 1px solid #4a4a4a;
+}
+
+.site-header
+.nav-list a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: #ececec;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.site-header
+.nav-list
+a:hover,
+.site-header
+.nav-list
+a:focus-visible {
+    background-color: #3d3d3d;
+    color: #ececec;
+    text-decoration: underline;
+}
+
+body.reduced-motion
+.site-header
+.nav-list a {
+    transition: none;
+}
+
+@media (min-width: 601px) {
+    .site-header nav {
+        align-self: stretch;
+        align-items: stretch;
+    }
+
+    .site-header .nav-list {
+        align-items: stretch;
+    }
+
+    .site-header .nav-list li {
+        display: flex;
+    }
+
+    .site-header .nav-list a {
+        display: flex;
+        align-items: center;
+        flex: 1;
+    }
+
+    .site-header .motion-toggle-btn {
+        align-self: center;
+    }
+
+    .motion-toggle-btn {
+        max-width: 20vw;
+    }
+}
+
+/* Line the header up slightly off-center with the outer-card edges on wider screens */
+@media (min-width: 700px) {
+    .site-header {
+        padding-inline: max(1rem, calc((100% - min(81%, 1440px) - 200px) / 2));
+    }
 }
 
 .outer-card {
