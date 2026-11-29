@@ -717,6 +717,18 @@ if (searchInput) {
     filterActivityCards();
   });
 
+    // Clear (X) button: empties only the search text, leaves the category filter alone
+  const searchClearBtn = document.getElementById("search-clear");
+  if (searchClearBtn) {
+    searchClearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.required = false;
+      updateSuggestions();      // empty query closes the dropdown and resets aria-expanded
+      filterActivityCards();    // shows all cards again and updates the "Rensa filter" button
+      searchInput.focus();
+    });
+  }
+
   // Show suggestions again if the field already has text when focused
   searchInput.addEventListener("focus", () => {
     if (searchInput.value.trim().length > 0) {
