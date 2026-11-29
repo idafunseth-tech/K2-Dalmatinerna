@@ -86,16 +86,17 @@ ul {
 
 .site-header
 {
-    width: 97%;
+    width: 100%;
     margin-inline: auto;
-    background: #0e0e0e;
+    background: #181818;
     padding-inline: 1rem;
     margin-bottom: 20px;
     box-sizing: border-box;
     display: flex;
     align-items: center;          
-    gap: 2rem;              
-}  
+    gap: 2rem;
+    box-shadow: #101010 0 5px 10px;
+}
 
 .motion-toggle-btn {
     margin-left: auto;
@@ -108,15 +109,84 @@ ul {
     flex: 1;
 }
 
-.nav-list 
-{
+.nav-list {
     display: flex;
-    gap: 1rem;
     margin: 0;
-    width: 90%;
-    max-width: 960px;
-    margin-inline: auto;
+    padding: 0;
     list-style: none;
+}
+
+.site-header
+.nav-list {
+    gap: 0;
+}
+
+.site-header
+.nav-list
+li + li {
+    border-left: 1px solid #4a4a4a;
+}
+
+.site-header
+.nav-list a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: #ececec;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.site-header
+.nav-list
+a:hover,
+.site-header
+.nav-list
+a:focus-visible {
+    background-color: #3d3d3d;
+    color: #ececec;
+    text-decoration: underline;
+}
+
+body.reduced-motion
+.site-header
+.nav-list a {
+    transition: none;
+}
+
+@media (min-width: 601px) {
+    .site-header nav {
+        align-self: stretch;
+        align-items: stretch;
+    }
+
+    .site-header .nav-list {
+        align-items: stretch;
+    }
+
+    .site-header .nav-list li {
+        display: flex;
+    }
+
+    .site-header .nav-list a {
+        display: flex;
+        align-items: center;
+        flex: 1;
+    }
+
+    .site-header .motion-toggle-btn {
+        align-self: center;
+    }
+
+    .motion-toggle-btn {
+        max-width: 20vw;
+    }
+}
+
+/* Line the header up slightly off-center with the outer-card edges on wider screens */
+@media (min-width: 700px) {
+    .site-header {
+        padding-inline: max(1rem, calc((100% - min(81%, 1440px) - 200px) / 2));
+    }
 }
 
 .outer-card {
@@ -756,7 +826,6 @@ footer {
     .site-header {
         flex-wrap: wrap;
         gap: 0 1rem;
-        padding-block: 0.5rem;
     }
 
     .nav-toggle {
@@ -809,9 +878,12 @@ footer {
         margin: 0;
         padding: 0;
     }
-    .nav-list a {
-        display: block;
-        padding: 6px 4px;   /* about 44px tall */
+    .site-header .nav-list li + li {
+        border-left: none;
+        border-top: 1px solid #4a4a4a;
+    }
+    .site-header .nav-list a {
+        padding: 10px 12px;   /* roughly 44px tall tap target */
     }
     .motion-toggle-btn {
         margin: 8px 0 0;
