@@ -27,30 +27,39 @@ VALUES
 	(N'Mat'),
 	(N'Konst');
 
-
-INSERT INTO Activity (ActivityName, ActivityOrganizer, ActivityLocation, ActivityCapacity, ActivityDateTime, CategoryID)
+INSERT INTO Organizer (OrganizerName, OrganizerEmail, OrganizerPhoneNumber)
 VALUES
-	(N'Sommarmusikfestival', N'Sommarmusik Produktion AB', N'Stadsparkens friluftsscen', 500, '2026-12-05T18:00:00', 3),
-	(N'Toppmöte för teknisk innovation', N'Innovationsrådet', N'Stadsbiblioteket', 250, '2026-11-14T09:00:00', 6),
-	(N'Vintergalan för välgörenhet', N'Stiftelsen Hjälpande Hand', N'Grand Hotels festsal', 150, '2026-12-19T19:30:00', 4),
-	(N'Pitchkväll för startupbolag', N'Innovationsrådet', N'Stadsbiblioteket', 80, '2026-11-03T17:30:00', 6),
-	(N'Årlig bokmässa', N'Ava Eriksson', N'Stadsbiblioteket', 300, '2027-01-16T10:00:00', 2),
-	(N'Vårens matmarknad', N'Matgillet', N'Stora torget', 400, '2027-04-24T11:00:00', 7),
-	(N'Yoga i parken', N'Mia Olsson', N'Stadsparken', 60, '2026-11-08T08:30:00', 1),
-	(N'Stadsmaraton', N'Oliver Persson', N'Start och mål vid Stora torget', 2000, '2027-05-09T07:00:00', 1),
-	(N'Fotografiworkshop', N'Konstföreningen', N'Kulturhuset', 25, '2026-12-02T13:00:00', 5),
-	(N'Lokal konstutställning', N'Konstföreningen', N'Kulturhuset', 120, '2027-02-13T16:00:00', 8);
+	(N'Sommarmusik Produktion AB', N'info@sommarmusikproduktion.se', 060123456),
+	(N'Innovationsrådet', N'info@innovationsradet.se', 060111111),
+	(N'Stiftelsen Hjälpande Hand', N'kansli@stiftelsenhjalpandehand.se', 060222222),
+	(N'Ava Eriksson', N'ava.eriksson@exempel.se', 0755555555),
+	(N'Matgillet', N'info@matgillet.se', 060333333);
 
+INSERT INTO Location (LocationName, LocationAdress)
+VALUES
+	(N'Stadsparkens friluftscen', N'Gustav Adolfsvägen 10, 856 40 Sundsvall'),
+	(N'Stadsbiblioteket', N'Packhusgatan 4, 852 31 Sundsvall'),
+	(N'Grand Hotels festsal', N'Nybrogatan 13, 852 35 Sundsvall'),
+	(N'Stora torget', N'Stora Torget 1–2, 852 30 Sundsvall');
+
+INSERT INTO Activity (ActivityName, ActivityCapacity, ActivityDateTime, CategoryID, OrganizerID, LocationID)
+VALUES
+	(N'Sommarmusikfestival', 500, '2027-07-05T18:00:00', 3, 1, 1),
+	(N'Toppmöte för teknisk innovation', 250, '2027-06-14T09:00:00', 6, 2, 2),
+	(N'Vintergalan för välgörenhet', 150, '2026-12-19T19:30:00', 4, 3, 3),
+	(N'Pitchkväll för startupbolag', 80, '2027-04-03T17:30:00', 6, 2, 2),
+	(N'Årlig bokmässa', 300, '2027-01-16T10:00:00', 2, 4, 2),
+	(N'Vårens matmarknad', 400, '2027-04-24T11:00:00', 7, 5, 4);
 
 INSERT INTO Booking (BookedAt, BookingQuantity, PersonID, ActivityID)
 VALUES
 	('2026-11-02T09:15:00', 3, 7, 4),
-	('2026-11-09T14:30:00', 5, 2, 9),
+	('2026-11-09T14:30:00', 5, 2, 1),
 	('2026-11-16T11:00:00', 1, 10, 6),
 	('2026-11-23T16:45:00', 4, 5, 1),
-	('2026-12-01T08:00:00', 2, 8, 8),
-	('2026-12-08T19:20:00', 5, 3, 10),
+	('2026-12-01T08:00:00', 2, 8, 3),
+	('2026-12-08T19:20:00', 5, 3, 1),
 	('2026-12-15T13:10:00', 3, 6, 2),
 	('2027-01-12T10:30:00', 1, 9, 5),
-	('2027-01-19T17:00:00', 4, 1, 7),
+	('2027-01-19T17:00:00', 4, 1, 4),
 	('2027-01-26T12:40:00', 2, 4, 3);
