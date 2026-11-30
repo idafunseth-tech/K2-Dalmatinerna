@@ -75,7 +75,8 @@ eventEtt innehåller en relationsdatabas i SQL Server som heter `EventDB`.
 3. Öppna `Schema.sql` från databasmappen.
 4. Kör skriptet för att skapa databasen `EventDB` och dess tabeller.
 5. Öppna och kör `01-data.sql` för att lägga in testdata.
-6. Kör resterande SQL-skript för att skapa och testa databasfrågor, vyer, lagrade procedurer och triggers.
+6. Kör `01-views.sql`, `store procedure.sql` och `triggers.sql` för att skapa vyer, lagrade procedurer och triggers.
+7. Använd `views-tests.sql`, `store-procedure-tests.sql`, `trigger-tests.sql` och `01-Queries.sql` för att testa databasens frågor, vyer, lagrade procedurer och triggers.
 
 ### Databastabeller
 
