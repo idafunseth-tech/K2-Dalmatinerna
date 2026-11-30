@@ -28,19 +28,29 @@ The project uses HTML, CSS and JavaScript for the frontend, an external API prov
 ### 1. Clone the Repository
 
 Clone the project from GitHub:
-
-    git clone https://github.com/idafunseth-tech/K2-Dalmatinerna.git
-
+```bash
+git clone https://github.com/idafunseth-tech/K2-Dalmatinerna.git
+```
 Open the downloaded project folder in Visual Studio Code.
 
-### 2. Start the External API
+### 2. Clone the API Repository
+
+Before starting eventEtt, you must first clone the external API repository provided for the project.
+
+Open a terminal and run:
+
+```bash
+git clone https://github.com/m-lindberg/eventflow-api.git
+```
+### Start the External API
 
 The external API is provided by the instructor and must be running before using the application.
 
-Open the API in your browser:
+Open a terminal and run:
 
-    http://localhost:5043
-
+```bash
+dotnet run --urls http://localhost:5043
+```
 Make sure the API is available before starting the frontend.
 
 ### 3. Start the Frontend
