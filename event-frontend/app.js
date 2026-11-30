@@ -451,7 +451,7 @@ if (inputWrapper) {
 // Extract searchable fields (title, venue, date, organizer, category) from a card element
 function getCardSearchFields(card) {
   const title = (card.querySelector("h3")?.textContent || "").trim();
-  const category = (card.querySelector("h4")?.textContent || "").trim();
+  const category = (card.querySelector("h3 + p")?.textContent || "").trim();
   const paragraphs = Array.from(card.querySelectorAll("p"));
 
   const venueLine = paragraphs.find((p) => p.textContent.includes("Plats:"))?.textContent || "";
