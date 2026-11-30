@@ -23,7 +23,7 @@ CREATE TABLE Category
 
  CREATE TABLE Organizer
  (
-  OrganizerID INT IDENTITY(1, 1) PRIMARY KEY,
+  OrganizerID INT IDENTITY(1,1) PRIMARY KEY,
   OrganizerName NVARCHAR(150) NOT NULL,
   OrganizerEmail NVARCHAR(100) NOT NULL,
   OrganizerPhoneNumber INT
@@ -31,14 +31,15 @@ CREATE TABLE Category
 
  CREATE TABLE Location 
  (
-  LocationID INT IDENTITY(1, 1) PRIMARY KEY,
+  LocationID INT IDENTITY(1,1) PRIMARY KEY,
   LocationName NVARCHAR(150) NOT NULL,
   LocationAdress NVARCHAR(100) NOT NULL
  );
 
 
 
-CREATE TABLE Activity (
+CREATE TABLE Activity
+(
  ActivityID INT IDENTITY(1,1) PRIMARY KEY,
  ActivityName NVARCHAR(150) NOT NULL,
  ActivityCapacity INT NOT NULL,
