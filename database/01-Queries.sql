@@ -1,4 +1,5 @@
-USE EventDB
+USE EventDB;
+GO
 
 SELECT
   b.BookingID,
