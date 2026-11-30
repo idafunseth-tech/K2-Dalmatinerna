@@ -1,3 +1,6 @@
+USE EventDB;
+GO
+
 --Adds information of deleted booking to CancellationLog
 CREATE TRIGGER TRG_CanceledBooking
 ON Booking

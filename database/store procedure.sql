@@ -9,34 +9,44 @@ GO
 CREATE PROCEDURE [dbo].[usp_CreateBooking]
     @PersonID INT,
     @ActivityID INT,
-    @BookingQuantity INT = 1 -- Sätter ett standardvärde om inget annat anges
+    @BookingQuantity INT = 1 -- Applies standard value if none is given
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- 1. Kriterium: Hantera ogiltiga/matchningslösa indata utan att krascha (returnera tom tabell)
+    DECLARE @NewBookingID INT;
+
+    -- Handle incorrect input
     IF NOT EXISTS (SELECT 1 FROM dbo.Person WHERE PersonID = @PersonID) 
        OR NOT EXISTS (SELECT 1 FROM dbo.Activity WHERE ActivityID = @ActivityID)
     BEGIN
-        -- Returnerar en tom resultatuppsättning med samma kolumner som din vy
+        -- Return if empty
         SELECT 
             CAST(NULL AS INT) AS ActivityID,
-            CAST(NULL AS VARCHAR(100)) AS ActivityName,
+            CAST(NULL AS NVARCHAR(150)) AS ActivityName,
             CAST(NULL AS INT) AS TotalQuantity
         WHERE 1 = 0; 
         RETURN;
     END
 
-    -- 2. Lägg till den nya bokningen i tabellen
+    -- Add new booking
     INSERT INTO dbo.Booking (PersonID, ActivityID, BookingQuantity, BookedAt)
-    VALUES (@PersonID, @ActivityID, @BookingQuantity, GETDATE());
+    VALUES (@PersonID, @ActivityID, @BookingQuantity, SYSDATETIME());
 
-    -- 3. Kriterium: Returnera ett rent och läsbart resultat via din vy
-    -- Vi hämtar den aktuella aktivitetens nya status/antal från din befintliga vy
-    SELECT 
-        ActivityID,
-        ActivityName,
-        TotalQuantity
-    FROM dbo.vw_BookedSlotsByActivity
-    WHERE ActivityID = @ActivityID;
+    -- Save the ID of booking
+    SET @NewBookingID = SCOPE_IDENTITY();
+
+    -- Return booking info
+    SELECT
+        b.BookingID,
+        p.PersonName,
+        b.BookingQuantity,
+        a.ActivityName,
+        b.BookedAt
+    FROM Booking AS b
+    INNER JOIN Person AS p
+        ON p.PersonID = b.PersonID
+    INNER JOIN Activity AS a
+        ON a.ActivityID = b.ActivityID
+    WHERE b.BookingID = @NewBookingID;
 END
