@@ -115,29 +115,29 @@ Riskbedömningen omfattar möjliga konsekvenser, potentiella sårbarheter, nödv
 
 För den fullständiga riskbedömningen, se [Riskbedömning av API](https://github.com/idafunseth-tech/K2-Dalmatinerna/blob/main/docs/API-risk-assessment.md).
 
-## Git Workflow (Gitflow)
+## Git-arbetsflöde
 
-We use a branch-based workflow to ensure that changes are reviewed and tested before being merged into the main branch.
+Vi använder ett branchbaserat arbetsflöde med en main-branch och separata feature branches för att organisera utvecklingen och säkerställa att ändringar granskas innan de slås ihop.
 
-### Branching Strategy
+### Branch-strategi
 
-- `main` – Contains the stable version of the project.
-- Feature branches – Used for developing new features, fixing bugs and making improvements.
+- `main` – Innehåller den stabila versionen av projektet.
+- `feature branches` – Används för att utveckla nya funktioner, åtgärda buggar och göra förbättringar.
 
-### Development Process
+### Utvecklingsprocess
 
-1. Create a new branch for each task or feature.
-2. Make changes and commit regularly using clear commit messages.
-3. Push the branch to GitHub.
-4. Create a Pull Request (PR) to merge the changes into `main`.
-5. A team member reviews the Pull Request before it is merged.
-6. Address any feedback and make necessary changes.
-7. Merge the Pull Request once it has been approved.
+1. Skapa en feature branch från `main` för varje uppgift eller funktion.
+2. Gör ändringarna och skapa regelbundna commits med tydliga och beskrivande commit-meddelanden.
+3. Pusha feature-branchen till GitHub.
+4. Skapa en Pull Request (PR) för att slå ihop ändringarna med `main`.
+5. Minst en teammedlem granskar Pull Requesten.
+6. Hantera eventuell feedback och gör nödvändiga ändringar.
+7. Slå ihop Pull Requesten med `main` när den har granskats.
 
-### Team Guidelines
+### Gemensamma riktlinjer
 
-- Never commit directly to `main`.
-- Use descriptive branch names.
-- Keep commits focused and meaningful.
-- Every Pull Request must be reviewed by at least one teammate.
-- Link Pull Requests to relevant user stories or tasks when possible.
+- Gör aldrig commits direkt till `main`.
+- Använd beskrivande namn på branches.
+- Håll commits fokuserade och meningsfulla.
+- Varje Pull Request ska granskas av minst en teammedlem.
+- Koppla gärna Pull Requests till relevanta user stories eller uppgifter när det är möjligt.
