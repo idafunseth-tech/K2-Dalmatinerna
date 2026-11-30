@@ -25,24 +25,25 @@ Projektet använder HTML, CSS och JavaScript för frontend, ett externt API som 
 
 ## Kom igång
 
-### 1. Klona repot
+### 1. Klona projektet
 
 Klona projektet från GitHub:
 
-    git clone https://github.com/idafunseth-tech/K2-Dalmatinerna.git
+```bash
+git clone https://github.com/idafunseth-tech/K2-Dalmatinerna.git
+```
 
 Öppna den nedladdade projektmappen i Visual Studio Code.
 
-### 2. Starta det externa API:et
+### 2. Klona API-repot
 
-Det externa API:et tillhandahålls av läraren och måste vara igång innan applikationen kan användas.
+Innan du startar eventEtt måste du först klona det externa API-repo som tillhandahålls av läraren.
 
-Öppna API:et i webbläsaren:
+Öppna en terminal och kör:
 
-    http://localhost:5043
-
-Kontrollera att API:et är tillgängligt innan du startar frontend.
-
+```bash
+git clone https://github.com/m-lindberg/eventflow-api.git
+```
 ### 3. Starta frontend
 
 Frontend består av följande filer:
