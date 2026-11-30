@@ -84,7 +84,8 @@ eventEtt includes a relational SQL Server database called `EventDB`.
 3. Open `Schema.sql` from the database folder.
 4. Execute the script to create the `EventDB` database and its tables.
 5. Open and execute `02-data.sql` to insert the sample data.
-6. Execute the remaining SQL scripts to create and test the database queries, views, stored procedures and triggers.
+6. Execute `01-views.sql`, `store procedure.sql` and `triggers.sql` to create views, stored procedures and triggers.
+7.  Use `views-tests.sql`, `store-procedure-tests.sql`, `trigger-tests.sql` and `01-Queries.sql` to test the database queries, views, stored procedures and triggers.
 
 ### Database Tables
 
