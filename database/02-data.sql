@@ -52,7 +52,7 @@ VALUES
 	(N'Vintergalan för välgörenhet', 150, '2026-12-19T19:30:00', 4),
 	(N'Pitchkväll för startupbolag', 80, '2027-04-03T17:30:00', 6),
 	(N'Årlig bokmässa', 300, '2027-01-16T10:00:00', 2),
-	(N'Vårens matmarknad', 400, '2027-04-24T11:00:00', 7),
+	(N'Vårens matmarknad', 400, '2027-04-24T11:00:00', 7);
 
 INSERT INTO Booking (BookedAt, BookingQuantity, PersonID, ActivityID)
 VALUES
