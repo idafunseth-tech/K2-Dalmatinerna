@@ -1,3 +1,6 @@
+USE EventDB;
+GO
+
 --Deletes booking with chosen BookingID.
 DELETE FROM Booking WHERE BookingID = 1;
 
