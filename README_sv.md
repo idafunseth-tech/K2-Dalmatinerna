@@ -114,3 +114,30 @@ API-ändringar klassificeras utifrån risknivå:
 Riskbedömningen omfattar möjliga konsekvenser, potentiella sårbarheter, nödvändiga tester och områden som kräver mänsklig granskning.
 
 För den fullständiga riskbedömningen, se [Riskbedömning av API](https://github.com/idafunseth-tech/K2-Dalmatinerna/blob/main/docs/API-risk-assessment.md).
+
+## Git Workflow (Gitflow)
+
+We use a branch-based workflow to ensure that changes are reviewed and tested before being merged into the main branch.
+
+### Branching Strategy
+
+- `main` – Contains the stable version of the project.
+- Feature branches – Used for developing new features, fixing bugs and making improvements.
+
+### Development Process
+
+1. Create a new branch for each task or feature.
+2. Make changes and commit regularly using clear commit messages.
+3. Push the branch to GitHub.
+4. Create a Pull Request (PR) to merge the changes into `main`.
+5. A team member reviews the Pull Request before it is merged.
+6. Address any feedback and make necessary changes.
+7. Merge the Pull Request once it has been approved.
+
+### Team Guidelines
+
+- Never commit directly to `main`.
+- Use descriptive branch names.
+- Keep commits focused and meaningful.
+- Every Pull Request must be reviewed by at least one teammate.
+- Link Pull Requests to relevant user stories or tasks when possible.
