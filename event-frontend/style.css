@@ -1223,3 +1223,13 @@ body.reduced-motion .clear-filters-btn {
         transform: none;
     }
 }
+
+.outer-card.no-results {
+    width: 90%;
+}
+
+@media (max-width: 699px) {
+    .outer-card.no-results {
+        width: 100%;
+    }
+}
