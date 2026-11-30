@@ -29,7 +29,7 @@ The project uses HTML, CSS and JavaScript for the frontend, an external API prov
 
 Clone the project from GitHub:
 ```bash
-git clone https://github.com/idafunseth-tech/K2-Dalmatinerna.git
+git clone -b release-v1.0 https://github.com/idafunseth-tech/K2-Dalmatinerna.git
 ```
 Open the downloaded project folder in Visual Studio Code.
 
